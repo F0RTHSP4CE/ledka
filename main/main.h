@@ -9,7 +9,7 @@
 
 #include "fonts.h"
 
-#define LEDKA_VERSION 2
+#define LEDKA_VERSION 1
 
 // Common
 #if LEDKA_VERSION == 1
