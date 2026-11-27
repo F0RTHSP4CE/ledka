@@ -64,7 +64,7 @@ static uint16_t life_live_cells(const uint8_t *data) {
   return count;
 }
 
-static uint16_t hist[12];
+static uint16_t hist[20];
 static size_t hist_idx = 0;
 static bool __attribute__((always_inline)) is_stalled(size_t period) {
   for (size_t i = period; i < sizeof hist / sizeof *hist; i++)
@@ -77,5 +77,5 @@ bool life_is_stalled(const uint8_t *data) {
   hist[hist_idx++] = life_live_cells(data);
   if (hist_idx == sizeof hist / sizeof *hist)
     hist_idx = 0;
-  return is_stalled(1) || is_stalled(2) || is_stalled(3);
+  return is_stalled(1) || is_stalled(2) || is_stalled(3) || is_stalled(4) || is_stalled(5);
 }
